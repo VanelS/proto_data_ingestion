@@ -1,0 +1,201 @@
+/* Styles propres à l'IHM « Règles métier » (arbre de décision). Hérite de styles.css. */
+
+.regles-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 16px;
+  align-items: start;
+}
+.regles-rail { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 16px; }
+
+/* ---- Barre d'en-tête de l'éditeur -------------------------------------- */
+.regles-tete {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.regles-tete .ctx { display: flex; align-items: center; gap: 8px; }
+.regles-tete .ctx .puce {
+  font-family: var(--mono); font-size: 12px; font-weight: 700;
+  background: var(--primary); color: #fff; border-radius: 6px; padding: 3px 9px;
+}
+.regles-tete .ctx select { padding: 7px 10px; font-weight: 600; }
+.regles-tete .pousse { margin-left: auto; display: flex; gap: 8px; }
+
+/* ====================================================================== */
+/*  Arbre de décision                                                      */
+/* ====================================================================== */
+.arbre-section { padding: 22px 24px; }
+
+.noeud-wrap { position: relative; }
+
+/* Conteneur des enfants : trait vertical + ticks horizontaux */
+.noeud-enfants {
+  margin-left: 15px;
+  border-left: 2px solid #c8d2dc;
+  padding-left: 20px;
+}
+.noeud-enfants > .noeud-wrap { position: relative; padding-top: 14px; }
+.noeud-enfants > .noeud-wrap::before {
+  content: ""; position: absolute;
+  left: -20px; top: 32px; width: 18px; height: 2px; background: #c8d2dc;
+}
+
+/* ---- Carte de nœud ----------------------------------------------------- */
+.noeud {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+.noeud.racine { border-color: var(--primary-600); }
+.noeud.feuille { border-left-width: 4px; }
+.noeud.feuille.ok { border-left-color: #1a7f4b; }
+.noeud.feuille.reserve { border-left-color: #b8860b; }
+.noeud.feuille.ko { border-left-color: #c0392b; }
+
+/* Barre condition / titre */
+.noeud-cond {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 10px 12px;
+}
+.cond-mot {
+  font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.4px;
+  background: var(--primary-050); color: var(--primary);
+  border-radius: 6px; padding: 4px 9px; flex: 0 0 auto;
+}
+.cond-mot.sinon { background: #eef2f6; color: var(--muted); }
+.cond-mot.racine { background: var(--primary); color: #fff; }
+.noeud-cond select, .noeud-cond input {
+  padding: 6px 9px; font-size: 13px;
+}
+.noeud-cond select.col { font-family: var(--mono); min-width: 132px; }
+.noeud-cond select.op { width: 78px; text-align: center; }
+.noeud-cond input.val { font-family: var(--mono); width: 138px; }
+.noeud-cond .titre-racine { font-weight: 700; font-size: 15px; }
+.noeud-cond .titre-racine .sub { color: var(--muted); font-weight: 500; font-size: 13px; margin-left: 6px; }
+.noeud-cond .outils { margin-left: auto; display: flex; gap: 4px; }
+.icone-btn {
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+  padding: 4px 8px; border-radius: 7px; font-size: 13px; font-weight: 600;
+}
+.icone-btn:hover { background: var(--primary-050); color: var(--primary); border-color: var(--border); }
+.icone-btn.supp:hover { background: #fbe6e3; color: var(--ko); }
+
+/* ---- Verdict (feuille) ------------------------------------------------- */
+.verdict { padding: 0 12px 12px; }
+.verdict-ligne { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.verdict-lib { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); }
+.statut-seg { display: inline-flex; gap: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+.statut-seg button {
+  background: #fff; color: var(--muted); border: none; border-right: 1px solid var(--border);
+  padding: 7px 13px; font-size: 13px; font-weight: 600; border-radius: 0;
+}
+.statut-seg button:last-child { border-right: none; }
+.statut-seg button:hover { background: #f4f6f9; }
+.statut-seg button.actif.s-ok { background: #e3f4ea; color: #1a7f4b; }
+.statut-seg button.actif.s-reserve { background: #fff4e0; color: #b8860b; }
+.statut-seg button.actif.s-ko { background: #fbe6e3; color: #c0392b; }
+
+.transformer {
+  margin-left: auto;
+  background: transparent; border: 1px dashed var(--border); color: var(--muted);
+  font-size: 12.5px; padding: 6px 11px; font-weight: 600;
+}
+.transformer:hover { border-color: var(--primary-600); color: var(--primary); background: var(--primary-050); }
+
+/* Actions de la feuille */
+.actions-feuille { margin-top: 12px; }
+.actions-feuille .at { font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); font-weight: 700; margin-bottom: 7px; }
+.action-liste { display: flex; flex-direction: column; gap: 7px; }
+.action-row {
+  display: flex; align-items: center; gap: 9px;
+  border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px; background: #fbfcfd;
+}
+.action-tag {
+  flex: 0 0 auto; min-width: 42px; text-align: center;
+  font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+  color: var(--primary); background: var(--primary-050);
+  border: 1px solid #cfe0ee; border-radius: 5px; padding: 3px 6px;
+}
+.action-row .lib { font-weight: 600; font-size: 13.5px; flex: 0 0 auto; }
+.action-row .cible-lab { color: var(--muted); font-size: 12px; margin-left: 4px; }
+.action-row input.cible { flex: 1; min-width: 80px; font-size: 12.5px; padding: 5px 8px; font-family: var(--mono); }
+.action-row .supp {
+  flex: 0 0 auto; border: none; background: transparent; color: var(--muted);
+  font-size: 16px; padding: 0 6px; line-height: 1;
+}
+.action-row .supp:hover { color: var(--ko); }
+.action-vide { color: var(--muted); font-style: italic; font-size: 12.5px; padding: 2px 0 6px; }
+
+.action-ajout { margin-top: 8px; }
+.action-ajout select {
+  font-size: 13px; font-weight: 600; color: var(--primary);
+  border-color: var(--primary-600); background: var(--primary-050);
+  padding: 7px 11px;
+}
+
+/* Boutons d'ajout de branche */
+.branche-ajout {
+  display: flex; gap: 8px; padding: 12px 0 2px; margin-left: 0;
+}
+.noeud-enfants .branche-ajout { padding: 14px 0 4px; }
+.btn-branche {
+  background: #fff; color: var(--primary); border: 1px dashed var(--primary-600);
+  font-size: 13px; padding: 7px 13px; font-weight: 600;
+}
+.btn-branche:hover { background: var(--primary-050); }
+.btn-branche.sinon { color: var(--muted); border-color: var(--border); }
+.btn-branche.sinon:hover { background: #eef2f6; color: var(--text); }
+.btn-branche[disabled] { opacity: 0.4; }
+
+/* ====================================================================== */
+/*  Rail droite                                                            */
+/* ====================================================================== */
+.regles-rail section { margin: 0; }
+.legende { display: flex; flex-direction: column; gap: 8px; }
+.legende .lg { display: flex; align-items: center; gap: 10px; font-size: 13.5px; }
+.legende .pastatut {
+  width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center;
+  font-weight: 700; flex: 0 0 auto;
+}
+
+.synth-stats { display: flex; gap: 8px; margin-bottom: 14px; }
+.synth-stat {
+  flex: 1; text-align: center; border: 1px solid var(--border); border-radius: 9px; padding: 10px 4px;
+}
+.synth-stat .n { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+.synth-stat .l { font-size: 11px; color: var(--muted); margin-top: 4px; font-weight: 600; }
+.synth-stat.ok .n { color: #1a7f4b; }
+.synth-stat.reserve .n { color: #b8860b; }
+.synth-stat.ko .n { color: #c0392b; }
+
+.alertes { display: flex; flex-direction: column; gap: 7px; }
+.alerte {
+  display: flex; gap: 9px; align-items: flex-start;
+  font-size: 12.5px; padding: 8px 10px; border-radius: 8px;
+  background: #fff8e6; border: 1px solid #f0d98c; color: #6b520b;
+}
+.alerte.okmsg { background: #e3f4ea; border-color: #b6dcc4; color: #186b41; }
+.alerte .mk { font-weight: 800; flex: 0 0 auto; }
+
+.champs-liste { display: flex; flex-wrap: wrap; gap: 6px; }
+.champ-puce {
+  font-family: var(--mono); font-size: 11.5px;
+  background: #f4f6f9; border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; color: var(--text);
+}
+.champ-puce .t { color: var(--muted); margin-left: 5px; }
+
+.json-panneau {
+  margin-top: 6px;
+  background: #1b2733; color: #d7e2ec;
+  border-radius: 9px; padding: 14px 16px;
+  font-family: var(--mono); font-size: 12px; line-height: 1.55;
+  max-height: 420px; overflow: auto; white-space: pre;
+}
+.json-panneau .k { color: #8fd3c6; }
+.json-panneau .s { color: #e7c08a; }
+
+@media (max-width: 1080px) {
+  .regles-grid { grid-template-columns: minmax(0, 1fr); }
+  .regles-rail { position: static; }
+}

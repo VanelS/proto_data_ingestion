@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Règles métier — Fin'sAIght</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="rules.css" />
+</head>
+<body>
+  <header class="app-header">
+    <span class="brand">Fin'sAIght</span>
+    <nav>
+      <a href="#">Exécution</a>
+      <a href="#">Conception</a>
+      <a href="Charger des données.html">Charger des données</a>
+      <a href="Règles métier.html" class="actif">Règles métier</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <h1>Règles métier</h1>
+      <p class="sous">
+        Composez l'<strong>arbre de décision</strong> du contrôle&nbsp;: chaque branche est une
+        condition, chaque <strong>feuille</strong> conclut sur un statut
+        <em>OK&nbsp;/ OK avec réserve&nbsp;/ KO</em> et déclenche les actions associées
+        (rapport Word, PPTX, publication BlackLine, Kure, ticket SUN…).
+      </p>
+    </div>
+
+    <div class="regles-grid">
+      <!-- ========================= Éditeur d'arbre ======================= -->
+      <div class="regles-main">
+        <div class="regles-tete">
+          <div class="ctx">
+            <span class="puce" id="ctx-code">CTRL-002</span>
+            <select id="ctx-select"></select>
+          </div>
+          <div class="pousse">
+            <button class="fantome" type="button" id="btn-json">Voir le JSON</button>
+            <button type="button" id="btn-versionner">Versionner les règles</button>
+          </div>
+        </div>
+
+        <section class="arbre-section">
+          <div id="arbre"></div>
+        </section>
+      </div>
+
+      <!-- ============================ Rail droite ======================== -->
+      <aside class="regles-rail">
+        <section>
+          <h3>Synthèse des feuilles</h3>
+          <div class="synth-stats" id="synth-stats"></div>
+          <div class="alertes" id="alertes"></div>
+        </section>
+
+        <section>
+          <h3>Légende des statuts</h3>
+          <div class="legende" id="legende"></div>
+        </section>
+
+        <section>
+          <h3>Champs disponibles</h3>
+          <p class="vide-txt" style="margin:0 0 9px;font-style:normal;">Issus des jeux de données chargés. Cliquez « Charger des données » pour en ajouter.</p>
+          <div class="champs-liste" id="champs"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="rules-data.js"></script>
+  <script src="rules.js"></script>
+</body>
+</html>
