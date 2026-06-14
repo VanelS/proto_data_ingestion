@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Charger des données — Fin'sAIght</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <span class="brand">Fin'sAIght</span>
+    <nav>
+      <a href="#">Exécution</a>
+      <a href="#">Conception</a>
+      <a href="#" class="actif">Charger des données</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <h1>Charger des données</h1>
+      <p class="sous">
+        Constituez les <strong>jeux de données</strong> d'entrée de vos contrôles depuis un classeur
+        Excel (une ou plusieurs plages de cellules par feuille) ou une base SQLite (requête SQL).
+        Chaque plage ou requête produit un jeu de données nommé, prévisualisé et mappé.
+      </p>
+    </div>
+
+    <div class="loader-grid">
+      <!-- ======================= Colonne principale ======================= -->
+      <div class="loader-main">
+        <!-- Sélecteur de type de source -->
+        <div class="source-switch">
+          <button class="source-tuile actif" data-src="excel" type="button">
+            <span class="glyphe">XLSX</span>
+            <span class="tt">Classeur Excel
+              <span class="ss">Sélectionner une feuille, puis une ou plusieurs plages</span>
+            </span>
+          </button>
+          <button class="source-tuile" data-src="db" type="button">
+            <span class="glyphe">SQL</span>
+            <span class="tt">Base de données SQLite
+              <span class="ss">Parcourir le schéma, écrire une requête</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- ----------------------- Constructeur Excel ----------------------- -->
+        <section id="excel-builder">
+          <div class="fichier-bandeau" id="excel-fichier"></div>
+          <div class="feuille-onglets" id="feuille-onglets"></div>
+
+          <div class="plage-barre">
+            <label>Plage de cellules
+              <input class="plage" id="plage-input" placeholder="ex. A4:H42" spellcheck="false" />
+            </label>
+            <label>Nom du jeu de données
+              <input class="nom" id="nom-input" placeholder="ex. ecritures_mai" spellcheck="false" />
+            </label>
+            <button class="fantome petit" id="btn-detecter" type="button">Détecter la plage</button>
+            <button class="fantome petit" id="btn-effacer-sel" type="button">Effacer</button>
+            <div class="pousse">
+              <button id="btn-config-excel" type="button" disabled>Aperçu &amp; mapping →</button>
+            </div>
+          </div>
+          <p class="astuce">
+            <span class="k">glisser</span> sélectionnez directement sur la grille,
+            <span class="k">ou</span> saisissez la plage, <span class="k">ou</span> cliquez « Détecter ».
+            Les jeux déjà ajoutés sur cette feuille apparaissent en couleur.
+          </p>
+
+          <div class="apercu-excel" id="grille-wrap"></div>
+
+          <div id="volet-excel"></div>
+        </section>
+
+        <!-- ------------------------- Constructeur DB ------------------------ -->
+        <section id="db-builder" hidden>
+          <div class="fichier-bandeau" id="db-fichier"></div>
+
+          <div class="db-zone">
+            <div>
+              <h3>Schéma de la base</h3>
+              <div class="schema-tree" id="schema-tree"></div>
+            </div>
+            <div class="sql-zone">
+              <h3>Requête SQL</h3>
+              <textarea class="sql-editeur" id="sql-editeur" spellcheck="false"></textarea>
+              <div class="sql-barre">
+                <span class="indice" id="sql-indice">Cliquez une table ou une colonne pour l'insérer.</span>
+                <div class="pousse">
+                  <button class="fantome petit" id="btn-sql-reset" type="button">Réinitialiser</button>
+                  <button id="btn-executer" type="button">Exécuter ▷</button>
+                </div>
+              </div>
+              <div id="volet-db"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ============================ Rail droite ========================== -->
+      <aside class="loader-rail">
+        <section>
+          <h3>Jeux de données chargés <span class="cpt" id="rail-compte"></span></h3>
+          <div id="rail-corps"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="mock-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

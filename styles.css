@@ -1,0 +1,518 @@
+/* Fin'sAIght — IHM « Charger des données ».
+   Base reprise du thème global (styles.scss) + styles propres au chargeur. */
+
+:root {
+  --primary: #15486b;
+  --primary-600: #1c5d8c;
+  --primary-050: #e8f1f8;
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --border: #d8dee6;
+  --text: #1b2733;
+  --muted: #5b6b7b;
+  --ok: #1a7f4b;
+  --ko: #c0392b;
+  --warn: #b8860b;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(16, 32, 48, 0.08), 0 1px 2px rgba(16, 32, 48, 0.06);
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ---- En-tête applicatif ------------------------------------------------- */
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: var(--primary);
+  color: #fff;
+  padding: 0 24px;
+  height: 56px;
+  box-shadow: var(--shadow);
+}
+.app-header .brand { font-weight: 700; font-size: 18px; letter-spacing: 0.2px; }
+.app-header nav { display: flex; gap: 4px; }
+.app-header nav a {
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+.app-header nav a:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.app-header nav a.actif { background: rgba(255, 255, 255, 0.18); color: #fff; }
+
+/* ---- Conteneur principal ----------------------------------------------- */
+main {
+  max-width: 1320px;
+  margin: 22px auto;
+  padding: 0 24px 64px;
+}
+
+.page-head { margin-bottom: 18px; }
+h1 { font-size: 24px; margin: 4px 0 4px; }
+.page-head .sous { color: var(--muted); margin: 0; max-width: 70ch; }
+h2 { font-size: 18px; margin: 0 0 12px; }
+h3 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+
+/* ---- Formulaires (repris du socle) ------------------------------------- */
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+input, textarea, select {
+  font: inherit;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 11px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--primary-600);
+  box-shadow: 0 0 0 3px var(--primary-050);
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--primary-600);
+  background: var(--primary-600);
+  color: #fff;
+  padding: 9px 16px;
+  border-radius: 8px;
+  transition: background 0.15s, opacity 0.15s, border-color 0.15s;
+}
+button:hover { background: var(--primary); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.fantome {
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--border);
+}
+button.fantome:hover { background: var(--primary-050); border-color: var(--primary-600); }
+button.danger { background: transparent; color: var(--ko); border-color: transparent; }
+button.danger:hover { background: #fbe6e3; }
+button.petit { padding: 6px 11px; font-size: 13px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* ====================================================================== */
+/*  Disposition générale du chargeur                                       */
+/* ====================================================================== */
+.loader-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 16px;
+  align-items: start;
+}
+.loader-rail { position: sticky; top: 16px; }
+
+/* ---- Sélecteur de type de source (segmenté) ---------------------------- */
+.source-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin-bottom: 16px;
+}
+.source-tuile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+  color: var(--text);
+  font-weight: 600;
+}
+.source-tuile:hover { background: var(--surface); border-color: var(--primary-600); }
+.source-tuile.actif {
+  border-color: var(--primary-600);
+  box-shadow: 0 0 0 2px var(--primary-050), var(--shadow);
+  background: #fff;
+}
+.source-tuile .glyphe {
+  flex: 0 0 38px;
+  height: 38px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--primary-050);
+  color: var(--primary);
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 13px;
+}
+.source-tuile.actif .glyphe { background: var(--primary); color: #fff; }
+.source-tuile .tt { font-size: 15px; }
+.source-tuile .ss { display: block; font-weight: 500; font-size: 12.5px; color: var(--muted); margin-top: 1px; }
+
+/* ---- Bandeau fichier / connexion --------------------------------------- */
+.fichier-bandeau {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  background: var(--primary-050);
+  border: 1px solid #cfe0ee;
+  border-radius: 9px;
+  margin-bottom: 14px;
+}
+.fichier-bandeau .ico {
+  flex: 0 0 34px; height: 34px; border-radius: 8px;
+  display: grid; place-items: center;
+  background: #fff; border: 1px solid #cfe0ee;
+  font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--primary);
+}
+.fichier-bandeau .nom { font-weight: 700; }
+.fichier-bandeau .meta { color: var(--muted); font-size: 13px; }
+.fichier-bandeau .pousse { margin-left: auto; display: flex; gap: 8px; }
+
+/* ---- Onglets de feuilles (style classeur) ------------------------------ */
+.feuille-onglets {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0;
+  overflow-x: auto;
+}
+.feuille-onglets button {
+  background: #eef2f6;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 7px 7px 0 0;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  position: relative;
+  top: 1px;
+}
+.feuille-onglets button:hover { background: #e4eaf0; color: var(--text); }
+.feuille-onglets button.actif {
+  background: #fff;
+  color: var(--primary);
+  border-bottom: 1px solid #fff;
+}
+.feuille-onglets button .pastille {
+  display: inline-block;
+  min-width: 16px;
+  height: 16px;
+  line-height: 16px;
+  padding: 0 4px;
+  margin-left: 7px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---- Barre d'outils de plage ------------------------------------------- */
+.plage-barre {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 0 4px;
+}
+.plage-barre label { gap: 5px; }
+.plage-barre input.plage { width: 150px; font-family: var(--mono); }
+.plage-barre input.nom { width: 200px; }
+.plage-barre .indice { color: var(--muted); font-size: 12.5px; align-self: center; }
+.plage-barre .pousse { margin-left: auto; display: flex; gap: 8px; align-items: flex-end; }
+
+.astuce {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.astuce .k {
+  font-family: var(--mono);
+  font-size: 11px;
+  background: #eef2f6;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 1px 6px;
+  color: var(--text);
+}
+
+/* ---- Grille Excel ------------------------------------------------------ */
+.apercu-excel {
+  max-height: 420px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-top: 10px;
+  position: relative;
+}
+table.excel { border-collapse: collapse; font-size: 13px; margin: 0; user-select: none; }
+table.excel th, table.excel td {
+  border: 1px solid var(--border);
+  padding: 4px 8px;
+  min-width: 78px;
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+table.excel td.num-cell { text-align: right; font-variant-numeric: tabular-nums; }
+table.excel thead th {
+  position: sticky; top: 0; z-index: 2;
+  background: #eef2f6; color: var(--muted);
+  text-align: center; font-weight: 600;
+}
+table.excel th.num {
+  position: sticky; left: 0; z-index: 1;
+  background: #eef2f6; color: var(--muted);
+  text-align: center; min-width: 42px; font-weight: 600;
+}
+table.excel th.coin {
+  position: sticky; left: 0; top: 0; z-index: 3;
+  background: #e2e8f0; min-width: 42px;
+}
+/* Sélection en cours (glisser) */
+table.excel td.selection {
+  background: #cfe6f7;
+  box-shadow: inset 0 0 0 1px var(--primary-600);
+}
+table.excel thead th.entete-active, table.excel th.num.entete-active {
+  background: var(--primary-600); color: #fff;
+}
+
+/* ---- Sélecteur de plage (DB browser + sql) ----------------------------- */
+.db-zone { display: grid; grid-template-columns: 244px minmax(0, 1fr); gap: 14px; align-items: start; }
+
+.schema-tree {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fbfcfd;
+  max-height: 460px;
+  overflow: auto;
+  padding: 6px;
+}
+.schema-recherche {
+  width: 100%;
+  margin-bottom: 6px;
+  font-size: 13px;
+  padding: 7px 10px;
+}
+.schema-table { margin-bottom: 2px; }
+.schema-table > .tete {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.schema-table > .tete:hover { background: var(--primary-050); }
+.schema-table > .tete .chev { color: var(--muted); font-size: 11px; width: 10px; transition: transform 0.15s; }
+.schema-table.ouvert > .tete .chev { transform: rotate(90deg); }
+.schema-table > .tete .ic {
+  font-family: var(--mono); font-size: 10px; font-weight: 700;
+  color: var(--primary); background: var(--primary-050);
+  border-radius: 4px; padding: 1px 4px;
+}
+.schema-table > .tete .cnt { margin-left: auto; color: var(--muted); font-weight: 500; font-size: 11.5px; }
+.schema-cols { display: none; padding: 2px 0 6px 26px; }
+.schema-table.ouvert .schema-cols { display: block; }
+.schema-col {
+  display: flex; align-items: baseline; gap: 8px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: var(--mono);
+}
+.schema-col:hover { background: var(--primary-050); }
+.schema-col .typ { margin-left: auto; color: var(--muted); font-size: 11px; }
+.schema-col .pk { color: var(--warn); font-size: 11px; }
+
+.sql-zone { display: flex; flex-direction: column; min-width: 0; }
+.sql-editeur {
+  width: 100%;
+  min-height: 168px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.6;
+  resize: vertical;
+  tab-size: 2;
+  background: #fbfcfd;
+}
+.sql-barre { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.sql-barre .indice { color: var(--muted); font-size: 12.5px; }
+.sql-barre .pousse { margin-left: auto; display: flex; gap: 8px; }
+
+/* ---- Aperçu + mapping (commun) ----------------------------------------- */
+.volet-config {
+  margin-top: 16px;
+  border: 1px solid #cfe0ee;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.volet-config .ruban {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--primary-050);
+  padding: 10px 14px;
+  border-bottom: 1px solid #cfe0ee;
+}
+.volet-config .ruban .tt { font-weight: 700; }
+.volet-config .ruban .pochette {
+  font-family: var(--mono); font-size: 12px;
+  background: #fff; border: 1px solid #cfe0ee; color: var(--primary);
+  border-radius: 6px; padding: 2px 8px;
+}
+.volet-config .ruban .compte { color: var(--muted); font-size: 13px; margin-left: auto; }
+.volet-corps { padding: 14px; }
+
+.sous-titre { font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); font-weight: 700; margin: 0 0 8px; }
+
+.mini-apercu { max-height: 240px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
+table.donnees { width: 100%; border-collapse: collapse; font-size: 13px; margin: 0; }
+table.donnees th, table.donnees td {
+  text-align: left; padding: 7px 11px; border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+table.donnees thead th {
+  position: sticky; top: 0;
+  background: var(--primary-050); color: var(--primary);
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.3px;
+}
+table.donnees tbody tr:hover { background: #fafbfc; }
+table.donnees td.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Mapping colonnes */
+.mapping-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+}
+.mapping-ligne {
+  display: flex; align-items: center; gap: 10px;
+  border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; background: #fbfcfd;
+}
+.mapping-ligne .src { font-family: var(--mono); font-size: 12.5px; color: var(--text); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mapping-ligne .fl { color: var(--muted); }
+.mapping-ligne input { flex: 1; min-width: 0; font-family: var(--mono); font-size: 12.5px; padding: 5px 8px; }
+.mapping-ligne .typebadge { font-size: 10.5px; color: var(--muted); font-family: var(--mono); }
+
+.volet-pied {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; border-top: 1px solid var(--border); background: #fbfcfd;
+}
+.volet-pied .pousse { margin-left: auto; display: flex; gap: 8px; }
+
+/* ====================================================================== */
+/*  Rail des jeux de données                                               */
+/* ====================================================================== */
+.loader-rail h3 .cpt { color: var(--primary); }
+.rail-vide {
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 26px 18px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13.5px;
+  background: #fbfcfd;
+}
+.rail-vide .gros { font-size: 26px; margin-bottom: 6px; opacity: 0.5; }
+
+.dataset-liste { display: flex; flex-direction: column; gap: 10px; }
+.dataset-carte {
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--ds-color, var(--primary-600));
+  border-radius: 9px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 11px 13px;
+}
+.dataset-carte.edition { border-color: var(--primary-600); box-shadow: 0 0 0 2px var(--primary-050), var(--shadow); }
+.dataset-carte .haut { display: flex; align-items: center; gap: 8px; }
+.dataset-carte .pll {
+  width: 9px; height: 9px; border-radius: 3px; flex: 0 0 auto; background: var(--ds-color, var(--primary-600));
+}
+.dataset-carte .nom { font-weight: 700; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dataset-carte .typ {
+  margin-left: auto; flex: 0 0 auto;
+  font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
+  padding: 2px 7px; border-radius: 999px;
+}
+.typ.excel { background: #e3f1e9; color: #1a7f4b; }
+.typ.db { background: #e6eefb; color: #2a5db0; }
+.dataset-carte .det {
+  margin-top: 6px; font-family: var(--mono); font-size: 12px; color: var(--muted);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.dataset-carte .chiffres { margin-top: 7px; display: flex; gap: 12px; font-size: 12px; color: var(--muted); }
+.dataset-carte .chiffres b { color: var(--text); font-variant-numeric: tabular-nums; }
+.dataset-carte .pied { margin-top: 9px; display: flex; gap: 6px; }
+
+.toast {
+  position: fixed;
+  bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--text); color: #fff;
+  padding: 11px 18px; border-radius: 9px;
+  box-shadow: 0 8px 24px rgba(16,32,48,0.28);
+  font-size: 13.5px; font-weight: 500;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 50; max-width: 80vw;
+}
+.toast.ok::before { content: "✓ "; color: #6ee7a8; font-weight: 700; }
+.toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.vide-txt { color: var(--muted); font-style: italic; font-size: 13px; }
+
+@media (max-width: 1080px) {
+  .loader-grid { grid-template-columns: minmax(0, 1fr); }
+  .loader-rail { position: static; }
+  .db-zone { grid-template-columns: 1fr; }
+}
